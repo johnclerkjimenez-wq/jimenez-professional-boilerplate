@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { UserController } from '../controllers/userController';
 import { validate } from '../middleware/validate';
 import { authMiddleware } from '../middleware/auth';
+import { adminMiddleware } from '../middleware/adminMiddleware';
 import {
     createUserSchema,
     updateUserSchema,
@@ -13,8 +14,8 @@ import { asyncHandler } from '../utils/asyncHandler';
 
 export const userRoutes = Router();
 
-// Protect all user routes
-userRoutes.use(authMiddleware);
+// Only authenticated admins can access user management
+userRoutes.use(authMiddleware, adminMiddleware);
 
 userRoutes.get(
     '/',

@@ -1,25 +1,58 @@
+
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import { config } from '../config/env';
 
+// HELMET SECURITY
 export const helmetMiddleware = helmet({
-    contentSecurityPolicy: process.env.NODE_ENV === 'production' ? undefined : false,
+    contentSecurityPolicy:
+        process.env.NODE_ENV === 'production'
+            ? undefined
+            : false,
+
     crossOriginEmbedderPolicy: false,
 });
 
+// CORS CONFIGURATION
 export const corsMiddleware = cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+
+    // Allow Angular frontend
+    origin: process.env.FRONTEND_URL || 'http://localhost:4200',
+
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+
+    // Allowed HTTP methods
+    methods: [
+        'GET',
+        'POST',
+        'PUT',
+        'PATCH',
+        'DELETE',
+        'OPTIONS'
+    ],
+
+    // Allowed request headers
+    allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'X-Requested-With',
+        'Cache-Control',
+        'Pragma'
+    ],
+
+    optionsSuccessStatus: 204
 });
 
+// API RATE LIMITER
 export const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
+
     max: 100,
+
     standardHeaders: true,
+
     legacyHeaders: false,
+
     message: {
         success: false,
         error: {

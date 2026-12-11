@@ -4,6 +4,8 @@ import express from 'express';
 import { config } from './config/env';
 import { AppDataSource } from './config/data-source';
 import { logger } from './utils/logger';
+import adminRoutes from './routes/adminRoutes';
+import taskRoutes from './routes/taskRoutes';
 
 import {
     helmetMiddleware,
@@ -31,6 +33,10 @@ app.set('trust proxy', 1);
 app.use(helmetMiddleware);
 app.use(corsMiddleware);
 app.use(express.json({ limit: '10kb' }));
+app.use('/api/admin/dashboard', (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    next();
+});
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/', apiLimiter);
 app.use(requestLoggingMiddleware);
@@ -38,6 +44,9 @@ app.use(requestLoggingMiddleware);
 app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/admin/tasks', taskRoutes);
+
 
 
 

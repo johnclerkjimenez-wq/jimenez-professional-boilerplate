@@ -1,5 +1,7 @@
+
 import Joi from 'joi';
 
+// PUBLIC REGISTRATION
 export const registerSchema = Joi.object({
     name: Joi.string()
         .trim()
@@ -13,7 +15,9 @@ export const registerSchema = Joi.object({
         }),
 
     email: Joi.string()
+        .trim()
         .email({ tlds: { allow: false } })
+        .lowercase()
         .required()
         .messages({
             'string.email': 'Please provide a valid email address',
@@ -31,9 +35,12 @@ export const registerSchema = Joi.object({
         }),
 });
 
+// LOGIN
 export const loginSchema = Joi.object({
     email: Joi.string()
+        .trim()
         .email({ tlds: { allow: false } })
+        .lowercase()
         .required()
         .messages({
             'string.email': 'Please provide a valid email address',
@@ -46,6 +53,7 @@ export const loginSchema = Joi.object({
         .required()
         .messages({
             'string.min': 'Password must be at least 8 characters',
+            'string.max': 'Password must be at most 50 characters',
             'any.required': 'Password is required',
         }),
 });
